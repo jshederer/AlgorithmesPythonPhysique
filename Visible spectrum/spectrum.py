@@ -13,7 +13,7 @@ def generate_data():
     data = []
 
     c = 3 * 10**8  # speed of light in m/s
-    h = 6.62607015 * 10**-34  # Planck's constant in Js
+    h = 6.62607015 * 10**-34  # Planck's constant in J.s
 
     for nm in range(380, 781):
 
@@ -49,7 +49,7 @@ def print_data(data):
 
         print(f"|{item['nm']:>5.0f}|", end="")
         print(f"{item['THz']:>6.0f}|", end="")
-        print(f"{item['E']:>4.2f}x10{pow_minus19}|", end="")
+        print(f"{item['E']:>4.3f}x10{pow_minus19}|", end="")
         print(f"{item['rgb'][0]:>3.0f}|", end="")
         print(f"{item['rgb'][1]:>3.0f}|", end="")
         print(f"{item['rgb'][2]:>3.0f}|")
@@ -141,8 +141,17 @@ def _draw_labels(image, heading_text, x_axis_text, y_axis_text):
 
     #heading_font = ImageFont.truetype('Pillow/Tests/fonts/FreeSans.ttf', 32)
     #axis_font = ImageFont.truetype('Pillow/Tests/fonts/FreeSans.ttf', 16)
-    heading_font = ImageFont.truetype('FreeSans.ttf', 32)
-    axis_font = ImageFont.truetype('FreeSans.ttf', 16)
+    try:
+        heading_font = ImageFont.truetype("FreeSans.ttf", 32)
+        axis_font = ImageFont.truetype("FreeSans.ttf", 16)
+    except:
+        try:
+            heading_font = ImageFont.truetype("arial.ttf", 32)
+            axis_font = ImageFont.truetype("arial.ttf", 16) 
+        except:
+            heading_font = ImageFont.load_default(32)
+            axis_font = ImageFont.load_default(16)
+    
     draw = ImageDraw.Draw(image)
 
     heading_text_size = draw.textlength(text=heading_text, font=heading_font)
@@ -177,7 +186,13 @@ def _draw_y_axes(image, border_width, y_axis_start, y_axis_end, y_axis_interval)
     y = image.height - border_width
     y_distance = ((image.height - (border_width * 2)) / (y_axis_end - y_axis_start)) * y_axis_interval
     #index_font = ImageFont.truetype('Pillow/Tests/fonts/FreeSans.ttf', 12)
-    index_font = ImageFont.truetype('FreeSans.ttf', 12)
+    try:
+        index_font = ImageFont.truetype("FreeSans.ttf", 12)
+    except:
+        try:
+            index_font = ImageFont.truetype("arial.ttf", 12)
+        except:
+            index_font = ImageFont.load_default(12)
 
     draw = ImageDraw.Draw(image)
 
@@ -201,8 +216,14 @@ def _draw_x_axes(image, border_width, x_axis_start, x_axis_end, x_axis_interval)
     x = border_width
     x_distance = ((image.width - (border_width * 2)) / (x_axis_end - x_axis_start)) * x_axis_interval
     #index_font = ImageFont.truetype('Pillow/Tests/fonts/FreeSans.ttf', 12)
-    index_font = ImageFont.truetype('FreeSans.ttf', 12)
-
+    try:
+        index_font = ImageFont.truetype("FreeSans.ttf", 12)
+    except:
+        try:
+            index_font = ImageFont.truetype("arial.ttf", 12)
+        except:
+            index_font = ImageFont.load_default(12)
+    
     draw = ImageDraw.Draw(image)
 
     for v in range(x_axis_start, x_axis_end + 1, x_axis_interval):
