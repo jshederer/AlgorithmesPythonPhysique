@@ -2,7 +2,6 @@
 import math
 import csv
 
-
 class Coordonnees:
     def __init__(self, x, y, angle):
         self.x = x
