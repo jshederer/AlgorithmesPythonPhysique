@@ -2,23 +2,25 @@
 Algorithmes en Python pour la physique
 
 ## Visible spectrum
-Repris et corrigé de https://github.com/CodeDrome/visible-spectrum-python (pas de licence indiquée)
-Génère 2 images: frequency_wavelength.png et wavelength_frequency.png
-Utilise la police FreeSans par défaut ou la police Arial si FreeSans ne charge pas 
-ou une police par défaut en cas d'échec de chargement de la FreeeSans et de l'Arial
+Repris et corrigÃ© de https://github.com/CodeDrome/visible-spectrum-python (pas de licence indiquÃ©e)
+
+GÃ©nÃ¨re 2 images: frequency_wavelength.png et wavelength_frequency.png
+
+Utilise la police FreeSans par dÃ©faut ou la police Arial si FreeSans ne charge pas ou une police par dÃ©faut en cas d'Ã©chec de chargement de la FreeeSans et de l'Arial
 
 ## Mirages
-Tentative de modélisation de mirages dans un gradient de température.
-Le principe est de modéliser le gradient de température dans l'air et d'en déduire l'indice de réfraction de l'air en fonction de la température
-puis de faire le ray tracing des rayons lumineux dans ce gradient de température pour modéliser les mirages.
-Le code fonctionne en 2 parties: 
-	- la première partie génère 1 fichier CSV
-	- la seconde partie lit ce fichier CSV et génère une image PNG
+Tentative de modÃ©lisation de mirages dans un gradient de tempÃ©rature.
 
-NB: différentes modélisations du gradient de température ont été testées, mais aucune n'a permis d'obtenir des résultats satisfaisants. 
-La modélisation du gradient est contenue dans la fonction indiceRefraction 
-Le code est laissé à titre d'exemple de modélisation de gradient de température, mais il ne permet pas de modéliser correctement les mirages
-puisqu'il n'y a pas de gradient de température suffisamment fort pour faire retourner au sol les rayons lumineux de manière significative ou 
-alors il y a une erreur de code
-Différent modèles de gradient de température ont été testés: sol chaud et air froid, sol froid et air chaud, 
-objet au sol ou en hauteur, gradient linéaire ou non de température en fonction de la distance au sol, etc... 
+Le principe est de modÃ©liser le gradient de tempÃ©rature dans l'air et d'en dÃ©duire l'indice de rÃ©fraction de l'air en fonction de la tempÃ©raturepuis de faire le ray tracing des rayons lumineux dans ce gradient de tempÃ©rature pour modÃ©liser les mirages.
+
+Le code fonctionne en 2 parties: 
+	- la premiÃ¨re partie gÃ©nÃ¨re 1 fichier CSV	
+	- la seconde partie lit ce fichier CSV et gÃ©nÃ¨re une image PNG
+
+NB: diffÃ©rentes modÃ©lisations du gradient de tempÃ©rature ont Ã©tÃ© testÃ©es, mais aucune n'a permis d'obtenir des rÃ©sultats satisfaisants. 
+
+La modÃ©lisation du gradient est contenue dans la fonction indiceRefraction 
+
+Le code est laissÃ© Ã  titre d'exemple de modÃ©lisation de gradient de tempÃ©rature, mais il ne permet pas de modÃ©liser correctement les mirages puisqu'il n'y a pas de gradient de tempÃ©rature suffisamment fort pour faire retourner au sol les rayons lumineux de maniÃ¨re significative ou alors il y a une erreur de code
+DiffÃ©rent modÃ¨les de gradient de tempÃ©rature ont Ã©tÃ© testÃ©s: sol chaud et air froid, sol froid et air chaud, 
+objet au sol ou en hauteur, gradient linÃ©aire ou non de tempÃ©rature en fonction de la distance au sol, etc... 
